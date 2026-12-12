@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_dashboard">
+
+    <fragment
+        android:id="@+id/navigation_dashboard"
+        android:name="com.nestor.datasaverpro.presentation.dashboard.DashboardFragment"
+        android:label="@string/nav_dashboard" />
+
+    <fragment
+        android:id="@+id/navigation_applications"
+        android:name="com.nestor.datasaverpro.presentation.applications.AppListFragment"
+        android:label="@string/nav_applications">
+        <action
+            android:id="@+id/action_appList_to_appDetail"
+            app:destination="@id/navigation_app_detail"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_app_detail"
+        android:name="com.nestor.datasaverpro.presentation.applications.AppDetailFragment"
+        android:label="@string/app_detail_title">
+        <argument
+            android:name="packageName"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_datasaver"
+        android:name="com.nestor.datasaverpro.presentation.datasaver.DataSaverFragment"
+        android:label="@string/nav_datasaver" />
+
+    <fragment
+        android:id="@+id/navigation_statistics"
+        android:name="com.nestor.datasaverpro.presentation.statistics.StatisticsFragment"
+        android:label="@string/nav_statistics" />
+
+    <fragment
+        android:id="@+id/navigation_settings"
+        android:name="com.nestor.datasaverpro.presentation.settings.SettingsFragment"
+        android:label="@string/nav_settings" />
+
+</navigation>

@@ -1,0 +1,13 @@
+<resources>
+    <color name="primary">#818CF8</color>
+    <color name="primary_dark">#0F172A</color>
+    <color name="primary_light">#A5B4FC</color>
+    <color name="primary_container_light">#312E81</color>
+    <color name="accent">#A5B4FC</color>
+    <color name="background_light">#0B1220</color>
+    <color name="surface_light">#111C2E</color>
+    <color name="card_border_light">#29384D</color>
+    <color name="text_primary_light">#F8FAFC</color>
+    <color name="text_secondary_light">#A7B4C6</color>
+    <color name="success">#34D399</color>
+</resources>

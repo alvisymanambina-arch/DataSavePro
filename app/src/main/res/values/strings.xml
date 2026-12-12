@@ -1,0 +1,146 @@
+<resources>
+    <string name="app_name">DataSaverPro</string>
+
+    <!-- Navigation Labels -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_applications">Applications</string>
+    <string name="nav_datasaver">Data Saver</string>
+    <string name="nav_statistics">Statistics</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">DataSaverPro Overview</string>
+    <string name="mobile_data">Mobile Data</string>
+    <string name="wifi_data">Wi-Fi Data</string>
+    <string name="usage_period_summary">Mobile data for selected period: %1$s</string>
+    <string name="usage_period_range">Showing %1$s usage</string>
+    <string name="bundle_usage_not_started">Set your bundle allowance and start a bundle in Settings.</string>
+    <string name="bundle_usage_summary">Bundle usage: %1$s of %2$s • Remaining: %3$s</string>
+    <string name="bundle_usage_expired_summary">Expired bundle usage: %1$s of %2$s</string>
+    <string name="period_12_hours">12 hours</string>
+    <string name="period_24_hours">24 hours</string>
+    <string name="period_this_week">This week</string>
+    <string name="period_this_month">This month</string>
+    <string name="period_current_bundle">Current bundle</string>
+    <string name="period_current_bundle_unavailable">Start a bundle in Settings to view its usage.</string>
+    <string name="period_current_bundle_expired">This bundle period has expired.</string>
+    <string name="bundle_usage_detail">Bundle usage: %1$s • Remaining: %2$s</string>
+    <string name="bundle_usage_expired">Expired bundle usage: %1$s</string>
+    <string name="bundle_not_started">No bundle started yet. Set your allowance and start time in Settings.</string>
+    <string name="total_data_used">Total Consumption</string>
+    <string name="data_saver_status">Data Saver Status</string>
+    <string name="status_active">Firewall active</string>
+    <string name="status_inactive">Inactive</string>
+    <string name="remaining_bundle">Data remaining in current bundle</string>
+    <string name="estimated_savings">Estimated Savings</string>
+    <string name="grant_permission_prompt">Usage Access &amp; VPN Permissions are required for accurate data monitoring.</string>
+    <string name="grant_permission_btn">Grant Permissions</string>
+    <string name="usage_unavailable">Unavailable</string>
+    <string name="usage_access_for_app_usage">Allow Usage Access to see measured app data totals.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="block">Block</string>
+    <string name="monitor_app_usage">Save app usage history</string>
+    <string name="app_usage_summary">%1$s mobile • %2$s Wi-Fi</string>
+    <string name="app_data_usage">Measured data usage</string>
+    <string name="app_usage_today">Selected period: %1$s</string>
+    <string name="app_usage_selected_period">Selected period: %1$s</string>
+    <string name="app_usage_month">Current bundle: %1$s</string>
+    <string name="firewall_starting">Starting app firewall…</string>
+    <string name="firewall_session">DataSaverPro App Firewall</string>
+
+    <!-- Applications -->
+    <string name="search_apps_hint">Search application...</string>
+    <string name="apps_empty_state">No applications match your search.</string>
+    <string name="sort_by_usage">Sort by Consumption</string>
+    <string name="sort_by_name">Sort by Name</string>
+    <string name="filter_all">All Apps</string>
+    <string name="filter_blocked">Blocked Apps</string>
+    <string name="filter_monitored">Monitored Apps</string>
+    <string name="app_detail_title">App Optimization Settings</string>
+    <string name="block_network_access">Block Network Access</string>
+    <string name="restrict_background_data">Restrict Background Telemetry</string>
+    <string name="custom_data_limit">App bundle-period warning limit</string>
+    <string name="app_limit_alert_only">Sends an alert at 80% of measured mobile data used since the bundle started. It does not block network access.</string>
+    <string name="app_monthly_limit_mb">Bundle-period mobile warning (MB; blank disables)</string>
+    <string name="save_limit">Save limit</string>
+    <string name="limit_saved">App bundle-period alert saved</string>
+    <string name="invalid_limit">Enter a valid non-negative limit.</string>
+    <string name="app_limit_alert_title">App data limit warning</string>
+    <string name="app_limit_alert_message">%1$s has reached its bundle-period warning threshold.</string>
+    <string name="monthly_limit_alert_title">Bundle data warning</string>
+    <string name="monthly_limit_alert_message">Mobile usage has reached %1$s in this bundle period.</string>
+    <string name="background_data_limit_note">Android controls background data restrictions. DataSaverPro cannot change that system setting directly.</string>
+    <string name="open_app_settings">Open Android app settings</string>
+
+    <!-- Data Saver / Profiles -->
+    <string name="vpn_master_switch">Enable Data Saver Firewall</string>
+    <string name="optimization_profiles">Optimization Profiles</string>
+    <string name="profile_normal">Normal Mode</string>
+    <string name="profile_label">Profile</string>
+    <string name="profile_summary">%1$s: %2$s</string>
+    <string name="profile_saver">Data Saving Mode</string>
+    <string name="profile_extreme">Extreme Saving Mode</string>
+    <string name="profile_custom">Custom Mode</string>
+    <string name="profile_normal_desc">Standard monitoring without blocking any traffic.</string>
+    <string name="profile_saver_desc">Monitor usage and fully block the apps you select.</string>
+    <string name="profile_extreme_desc">Blocks network access for all user-installed apps with a launcher icon. System apps and DataSaverPro stay connected.</string>
+    <string name="profile_extreme_confirm_title">Enable Extreme Saving?</string>
+    <string name="profile_extreme_confirm_message">This blocks network access for all user-installed apps with a launcher icon. Messaging, calls, and app updates may stop until you switch profiles.</string>
+    <string name="profile_extreme_confirm_action">Enable profile</string>
+    <string name="profile_custom_desc">Custom user-defined firewall rules per application.</string>
+
+    <!-- Statistics -->
+    <string name="usage_statistics">Data Usage Statistics</string>
+    <string name="daily_tab">Daily</string>
+    <string name="weekly_tab">Weekly</string>
+    <string name="monthly_tab">Monthly</string>
+    <string name="statistics_no_history">Usage history will appear here after Android Usage Access is granted and measurements are collected.</string>
+    <string name="daily_average">Daily average</string>
+    <string name="peak_usage">Peak usage</string>
+    <string name="mobile_data_usage_chart">Mobile data (MB)</string>
+
+    <!-- Settings & Disclosure -->
+    <string name="settings_title">Application Settings</string>
+    <string name="set_monthly_quota">Data bundle allowance (GB)</string>
+    <string name="monthly_quota_saved">Bundle allowance saved</string>
+    <string name="invalid_bundle_allowance">Enter a valid bundle allowance greater than zero.</string>
+    <string name="save_bundle_allowance">Save bundle settings</string>
+    <string name="bundle_validity">Bundle validity period</string>
+    <string-array name="bundle_duration_options">
+        <item>12 hours</item>
+        <item>24 hours</item>
+        <item>7 days</item>
+        <item>30 days</item>
+    </string-array>
+    <string name="start_new_bundle">Start a new bundle now</string>
+    <string name="bundle_started">New bundle period started</string>
+    <string name="bundle_start_confirm_title">Start a new bundle period?</string>
+    <string name="bundle_start_confirm_message">This records the current time as the start of your new bundle. Usage will be measured until the selected validity period ends.</string>
+    <string name="confirm_start_bundle">Start bundle</string>
+    <string name="period_limits_title">Daily and weekly mobile limits</string>
+    <string name="daily_limit_mb">Daily warning limit (MB; 0 disables)</string>
+    <string name="weekly_limit_gb">Weekly warning limit (GB; 0 disables)</string>
+    <string name="save_limits">Save limits</string>
+    <string name="limits_saved">Usage limits saved</string>
+    <string name="usage_limit_alert_message">%1$s mobile usage reached %2$s.</string>
+    <string name="usage_limit_alert_title">Data usage warning</string>
+    <string name="period_daily">Today’s</string>
+    <string name="period_weekly">This week’s</string>
+    <string name="period_monthly">This month’s</string>
+    <string name="period_bundle">Current bundle</string>
+    <string name="set_daily_limit">Configure Daily Warning Limit (MB)</string>
+    <string name="limit_notification_explanation">Allow notifications to receive data limit alerts.</string>
+    <string name="enable_notifications">Enable alerts</string>
+    <string name="notifications_enabled">Notifications are enabled</string>
+    <string name="prominent_disclosure_title">Local VPN Privacy Disclosure</string>
+    <string name="prominent_disclosure_message">DataSaverPro uses Android VpnService on this device to block all network traffic for apps you explicitly select. It does not currently inspect DNS or send traffic to a remote VPN server. Usage totals come from Android Usage Access and are stored on this device.</string>
+    <string name="accept_disclosure">Accept &amp; Proceed</string>
+    <string name="decline_disclosure">Decline</string>
+
+    <!-- Theme Settings -->
+    <string name="theme_settings_title">App Appearance / Theme</string>
+    <string name="theme_settings_subtitle">Choose light (jour) or dark (nuit) mode</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+</resources>

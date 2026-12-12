@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Technical Architecture Document - DataSaverPro</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm 20mm 15mm;
+            @bottom-right {
+                content: "Page " counter(page) " of " counter(pages);
+                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                font-size: 9pt;
+                color: #718096;
+            }
+            @bottom-left {
+                content: "DataSaverPro - Technical Architecture Document";
+                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                font-size: 9pt;
+                color: #718096;
+            }
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.5;
+            color: #2D3748;
+            background-color: #FFFFFF;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Cover Header */
+        .doc-header {
+            background: linear-gradient(135deg, #1A202C 0%, #2D3748 100%);
+            color: #FFFFFF;
+            padding: 30px 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .doc-header h1 {
+            font-size: 24pt;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #6366F1;
+        }
+
+        .doc-header h2 {
+            font-size: 14pt;
+            margin: 0 0 15px 0;
+            font-weight: 400;
+            color: #E2E8F0;
+        }
+
+        .doc-meta {
+            font-size: 9pt;
+            color: #A0AEC0;
+            border-top: 1px solid #4A5568;
+            padding-top: 10px;
+            margin-top: 15px;
+        }
+
+        .doc-meta span {
+            margin-right: 20px;
+        }
+
+        /* Headings */
+        h1, h2, h3, h4 {
+            color: #1A202C;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 700;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            font-size: 15pt;
+            border-bottom: 2px solid #6366F1;
+            padding-bottom: 6px;
+            margin-top: 28px;
+            margin-bottom: 14px;
+        }
+
+        h3 {
+            font-size: 12pt;
+            color: #4F46E5;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-top: 0;
+            margin-bottom: 14px;
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
+        }
+
+        th {
+            background-color: #4F46E5;
+            color: #FFFFFF;
+            font-weight: 600;
+            text-align: left;
+            padding: 9px 12px;
+            border: 1px solid #4338CA;
+        }
+
+        td {
+            padding: 8px 12px;
+            border: 1px solid #E2E8F0;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background-color: #F8FAFC;
+        }
+
+        /* Code Blocks */
+        pre {
+            background-color: #0F172A;
+            color: #E2E8F0;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 8.5pt;
+            line-height: 1.4;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin-top: 10px;
+            margin-bottom: 16px;
+            page-break-inside: avoid;
+            border-left: 4px solid #6366F1;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #EDF2F7;
+            color: #C53030;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 9pt;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        /* Box / Diagrams */
+        .diagram-box {
+            background-color: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .diagram-title {
+            font-weight: bold;
+            color: #1E293B;
+            font-size: 10.5pt;
+            margin-bottom: 10px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-grid {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            margin-top: 10px;
+        }
+
+        .card-row {
+            display: table-row;
+        }
+
+        .card {
+            display: table-cell;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 5px;
+            vertical-align: top;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .card h4 {
+            margin: 0 0 6px 0;
+            color: #4338CA;
+            font-size: 10pt;
+        }
+
+        .card p {
+            font-size: 9pt;
+            margin: 0;
+            text-align: left;
+            color: #475569;
+        }
+
+        /* Callout Boxes */
+        .callout {
+            border-left: 4px solid #3B82F6;
+            background-color: #EFF6FF;
+            padding: 12px 16px;
+            border-radius: 0 6px 6px 0;
+            margin-top: 14px;
+            margin-bottom: 16px;
+            page-break-inside: avoid;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: #1E40AF;
+            margin-bottom: 4px;
+            font-size: 10pt;
+        }
+
+        .callout-warning {
+            border-left-color: #EF4444;
+            background-color: #FEF2F2;
+        }
+
+        .callout-warning .callout-title {
+            color: #991B1B;
+        }
+
+        .callout-success {
+            border-left-color: #10B981;
+            background-color: #ECFDF5;
+        }
+
+        .callout-success .callout-title {
+            color: #065F46;
+        }
+
+        .section-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Document Header -->
+    <div class="doc-header">
+        <h1>DataSaverPro</h1>
+        <h2>Advanced Android Data Optimization Application — Technical Architecture Document</h2>
+        <div class="doc-meta">
+            <span><strong>Target SDK:</strong> Android 10+ (API 29 - 34)</span>
+            <span><strong>Language:</strong> Java</span>
+            <span><strong>UI Framework:</strong> Native XML (Material Design 3)</span>
+            <span><strong>Architecture:</strong> Clean Architecture + MVVM</span>
+        </div>
+    </div>
+
+    <!-- 1. Project Overview -->
+    <h2>1. Project Overview</h2>
+    <p>
+        <strong>DataSaverPro</strong> is a production-grade native Android application designed to measure, analyze, manage, and optimize mobile cellular and Wi-Fi data consumption across all installed applications on modern Android devices (API Level 29+).
+    </p>
+    <p>
+        Unlike simple monitoring dashboards that provide simulated stats, DataSaverPro integrates directly with low-level Android OS APIs to deliver accurate byte telemetry, real-time traffic filtering, persistent usage history, customizable data caps, and dynamic optimization profiles.
+    </p>
+
+    <div class="callout callout-success">
+        <div class="callout-title">Core Technical Capabilities</div>
+        <ul>
+            <li><strong>Hardware Data Telemetry:</strong> Precise byte statistics collected per UID using Android's official <code>NetworkStatsManager</code>.</li>
+            <li><strong>Local Network Filtering:</strong> On-device VPN engine using Android <code>VpnService</code> for per-application network blocking and local DNS domain sinkholing (blocking trackers/ads without remote servers).</li>
+            <li><strong>Quota Management & Alerts:</strong> Configurable daily, weekly, and monthly data caps with automated limit enforcement and notification dispatches.</li>
+            <li><strong>Data Optimization Profiles:</strong> Four operational profiles (Normal Mode, Data Saving Mode, Extreme Saving Mode, Custom Mode) mapped to per-app firewall rules.</li>
+            <li><strong>Persistent Historical Analytics:</strong> Full SQLite database powered by Room for long-term usage trends and visual charting.</li>
+        </ul>
+    </div>
+
+    <!-- 2. System Architecture Diagram -->
+    <h2>2. System Architecture Diagram</h2>
+    <p>
+        DataSaverPro adheres strictly to Clean Architecture principles split across four core layers. Dependency direction flows strictly inward toward domain models and use cases.
+    </p>
+
+    <div class="diagram-box">
+        <div class="diagram-title">System Layered Architecture</div>
+        <pre>
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+│                                 PRESENTATION LAYER                                      │
+│  Activities (MainActivity)  │  Fragments (Dashboard, AppList, DataSaver, Stats, Settings)│
+│  ViewModels (MVVM)          │  Adapters, ViewBinding & LiveData Observers               │
+└───────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                            │ Invokes Use Cases
+                                            ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+│                                    DOMAIN LAYER                                         │
+│  Use Cases (GetAppUsage, ToggleAppVpnRule, SetDataLimit, ApplyOptimizationProfile)      │
+│  Domain Models (AppUsageInfo, OptimizationProfile, DataLimit, UsageStatsSummary)       │
+│  Repository Interfaces (UsageRepository, AppConfigRepository, DataLimitRepository)       │
+└───────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                            │ Implements Interfaces
+                                            ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+│                                     DATA LAYER                                          │
+│  Repository Implementations (UsageRepositoryImpl, AppConfigRepositoryImpl)             │
+│  Local Database (Room Database: AppDatabase, DAOs, Entities)                           │
+│  SharedPreferences (PreferenceManager)                                                  │
+└───────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                            │ Direct OS API Interop
+                                            ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+│                                 SERVICE & CORE LAYER                                    │
+│  Android System APIs (NetworkStatsManager, ConnectivityManager, PackageManager)         │
+│  Background Services (DataSaverVpnService, DataMonitoringService)                       │
+│  WorkManager Tasks (DailyUsageWorker, UsageAlertWorker)                                 │
+└─────────────────────────────────────────────────────────────────────────────────────────┘
+        </pre>
+    </div>
+
+    <!-- 3. Complete Package Structure -->
+    <h2>3. Complete Package Structure</h2>
+    <p>The code base is modularized cleanly under the package namespace <code>com.nestor.datasaverpro</code>:</p>
+
+    <pre>com.nestor.datasaverpro
+├── DataSaverApp.java                     // Global Application Singleton
+├── MainActivity.java                     // Single-Activity Navigation Host
+├── core
+│   ├── constants
+│   │   ├── AppConstants.java             // Global configuration constants
+│   │   └── ProfileConstants.java         // Profile enums (NORMAL, SAVER, EXTREME, CUSTOM)
+│   ├── network
+│   │   ├── NetworkStatsHelper.java       // NetworkStatsManager API wrapper
+│   │   └── NetworkType.java              // Enum: MOBILE, WIFI, ALL
+│   ├── permissions
+│   │   ├── PermissionManager.java        // Usage Access & VPN permission handlers
+│   │   └── PermissionUtils.java          // System Settings Intent redirect helpers
+│   └── utils
+│       ├── AppUtils.java                 // App icon & package metadata loader
+│       ├── DataFormatter.java            // Byte to KB/MB/GB converter
+│       └── DateTimeUtils.java            // Timestamp calculation & bucket alignment
+├── data
+│   ├── dao
+│   │   ├── AppConfigDao.java             // App firewall settings DAO
+│   │   ├── AppUsageDao.java              // App telemetry record DAO
+│   │   ├── DailySummaryDao.java          // Aggregated daily usage summary DAO
+│   │   └── DataLimitDao.java             // Quotas & limits DAO
+│   ├── database
+│   │   ├── AppDatabase.java              // Room Database definition
+│   │   └── DateConverters.java           // Room TypeConverters
+│   ├── entities
+│   │   ├── AppConfigEntity.java          // App rule configuration entity
+│   │   ├── AppUsageEntity.java           // Detailed network usage record entity
+│   │   ├── DailySummaryEntity.java       // Daily summary aggregated metric entity
+│   │   └── DataLimitEntity.java          // Data limit entity
+│   ├── preferences
+│   │   └── PreferenceManager.java        // SharedPreferences manager
+│   └── repository
+│       ├── AppConfigRepositoryImpl.java  // Configuration repository impl
+│       ├── DataLimitRepositoryImpl.java  // Quota limit repository impl
+│       └── UsageRepositoryImpl.java      // Telemetry repository impl
+├── domain
+│   ├── models
+│   │   ├── AppUsageInfo.java             // App usage domain object
+│   │   ├── DataLimit.java                // Quota domain object
+│   │   ├── OptimizationProfile.java      // Profile configuration domain object
+│   │   └── UsageStatsSummary.java        // Dashboard summary metric domain object
+│   ├── repository
+│   │   ├── AppConfigRepository.java      // App config interface
+│   │   ├── DataLimitRepository.java      // Data limit interface
+│   │   └── UsageRepository.java          // Telemetry query interface
+│   └── usecases
+│       ├── ApplyOptimizationProfileUseCase.java // Bulk profile applicability
+│       ├── CheckDataLimitExceededUseCase.java  // Threshold verification
+│       ├── GetAppUsageUseCase.java              // Per-app telemetry fetcher
+│       ├── SetDataLimitUseCase.java             // Quota setting execution
+│       └── ToggleAppVpnRuleUseCase.java         // Per-app VPN blocking toggle
+├── presentation
+│   ├── applications
+│   │   ├── adapter/AppListAdapter.java   // RecyclerView Adapter for app usage
+│   │   ├── AppDetailFragment.java        // Individual app detail view
+│   │   ├── AppListFragment.java          // App usage list view
+│   │   └── AppListViewModel.java         // App list ViewModel
+│   ├── common
+│   │   ├── BaseFragment.java             // Common Fragment boilerplate
+│   │   ├── Event.java                    // One-time LiveData event wrapper
+│   │   └── UIState.java                  // Generic State wrapper (Loading/Success/Error)
+│   ├── dashboard
+│   │   ├── DashboardFragment.java        // Dashboard UI Fragment
+│   │   └── DashboardViewModel.java       // Dashboard ViewModel
+│   ├── datasaver
+│   │   ├── adapter/ProfileAdapter.java   // Profile selection adapter
+│   │   ├── DataSaverFragment.java        // Data Saver & VPN master view
+│   │   └── DataSaverViewModel.java       // VPN Engine & Profile ViewModel
+│   ├── settings
+│   │   ├── SettingsFragment.java         // User configuration view
+│   │   └── SettingsViewModel.java        // Settings ViewModel
+│   └── statistics
+│       ├── StatisticsFragment.java       // Historical reports & charts view
+│       └── StatisticsViewModel.java      // Analytics ViewModel
+└── service
+    ├── monitoring
+    │   ├── DataMonitoringService.java    // Foreground service for limit checking
+    │   └── NetworkStateReceiver.java     // BroadcastReceiver for connectivity
+    ├── notification
+    │   └── NotificationHelper.java       // Notification Channel Manager
+    ├── vpn
+    │   ├── DataSaverVpnService.java      // Android VpnService Engine
+    │   ├── LocalDnsResolver.java         // UDP DNS Packet Parser & Sinkhole Filter
+    │   └── VpnProfileManager.java        // VPN Rule Synchronization Manager
+    └── work
+        ├── DailyUsageWorker.java         // Periodic 24h metric aggregator
+        └── UsageAlertWorker.java         // Background quota check worker</pre>
+
+    <div class="section-break"></div>
+
+    <!-- 4. Main Classes & Responsibilities -->
+    <h2>4. Main Classes and Their Responsibilities</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">Class / Component</th>
+                <th style="width: 15%;">Layer</th>
+                <th style="width: 60%;">Primary Responsibility</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>MainActivity</code></td>
+                <td>Presentation</td>
+                <td>Single Activity host holding <code>BottomNavigationView</code> and managing Fragment backstack transitions.</td>
+            </tr>
+            <tr>
+                <td><code>DashboardViewModel</code></td>
+                <td>Presentation</td>
+                <td>Aggregates mobile/Wi-Fi consumption data, updates real-time indicators, and calculates remaining data caps.</td>
+            </tr>
+            <tr>
+                <td><code>AppListViewModel</code></td>
+                <td>Presentation</td>
+                <td>Fetches installed apps telemetry, executes live search filtering, and handles sorting by data consumption metrics.</td>
+            </tr>
+            <tr>
+                <td><code>DataSaverViewModel</code></td>
+                <td>Presentation</td>
+                <td>Handles local VPN preparation intents, toggles VPN service execution, and applies user-selected profiles.</td>
+            </tr>
+            <tr>
+                <td><code>StatisticsViewModel</code></td>
+                <td>Presentation</td>
+                <td>Processes database records into graphical chart formats (MPAndroidChart) for daily/weekly/monthly statistics.</td>
+            </tr>
+            <tr>
+                <td><code>GetAppUsageUseCase</code></td>
+                <td>Domain</td>
+                <td>Queries <code>UsageRepository</code> and merges OS hardware byte counts with <code>PackageManager</code> metadata.</td>
+            </tr>
+            <tr>
+                <td><code>ToggleAppVpnRuleUseCase</code></td>
+                <td>Domain</td>
+                <td>Updates app block status in database and signals <code>DataSaverVpnService</code> to update firewall rule sets.</td>
+            </tr>
+            <tr>
+                <td><code>ApplyOptimizationProfileUseCase</code></td>
+                <td>Domain</td>
+                <td>Applies predefined profile policies (Normal, Data Saving, Extreme, Custom) across all installed apps.</td>
+            </tr>
+            <tr>
+                <td><code>NetworkStatsHelper</code></td>
+                <td>Core/Network</td>
+                <td>Encapsulates <code>NetworkStatsManager</code> system queries for specific UIDs and exact epoch timestamp ranges.</td>
+            </tr>
+            <tr>
+                <td><code>UsageRepositoryImpl</code></td>
+                <td>Data</td>
+                <td>Coordinates data fetch operations between <code>NetworkStatsHelper</code> and persistent cache in <code>AppDatabase</code>.</td>
+            </tr>
+            <tr>
+                <td><code>AppDatabase</code></td>
+                <td>Data</td>
+                <td>Room database implementation supporting high-performance thread-safe transactions on SQLite.</td>
+            </tr>
+            <tr>
+                <td><code>DataSaverVpnService</code></td>
+                <td>Service/VPN</td>
+                <td>Android <code>VpnService</code> implementation managing a TUN interface, filtering outbound DNS, and blocking per-app UIDs.</td>
+            </tr>
+            <tr>
+                <td><code>DataMonitoringService</code></td>
+                <td>Service/Mon</td>
+                <td>Foreground service maintaining continuous telemetry checks and displaying dynamic notification updates.</td>
+            </tr>
+            <tr>
+                <td><code>DailyUsageWorker</code></td>
+                <td>Service/Work</td>
+                <td>Scheduled <code>WorkManager</code> task consolidating 24-hour raw data logs into <code>DailySummaryEntity</code> records.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 5. Database Schema -->
+    <h2>5. Database Schema (Room SQLite)</h2>
+    <p>The application persists configuration state and historical metric logs using Room SQLite with structured indices:</p>
+
+    <h3>1. Table: <code>app_usage_records</code></h3>
+    <pre>CREATE TABLE IF NOT EXISTS `app_usage_records` (
+    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    `package_name` TEXT NOT NULL,
+    `uid` INTEGER NOT NULL,
+    `start_time` INTEGER NOT NULL,
+    `end_time` INTEGER NOT NULL,
+    `rx_bytes_mobile` INTEGER NOT NULL,
+    `tx_bytes_mobile` INTEGER NOT NULL,
+    `rx_bytes_wifi` INTEGER NOT NULL,
+    `tx_bytes_wifi` INTEGER NOT NULL,
+    `foreground_bytes` INTEGER NOT NULL,
+    `background_bytes` INTEGER NOT NULL,
+    `timestamp` INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS `index_app_usage_package_time` ON `app_usage_records` (`package_name`, `timestamp`);
+CREATE INDEX IF NOT EXISTS `index_app_usage_uid` ON `app_usage_records` (`uid`);</pre>
+
+    <h3>2. Table: <code>app_configs</code></h3>
+    <pre>CREATE TABLE IF NOT EXISTS `app_configs` (
+    `package_name` TEXT PRIMARY KEY NOT NULL,
+    `uid` INTEGER NOT NULL,
+    `app_name` TEXT NOT NULL,
+    `is_monitored` INTEGER NOT NULL DEFAULT 1,
+    `is_vpn_blocked` INTEGER NOT NULL DEFAULT 0,
+    `is_background_restricted` INTEGER NOT NULL DEFAULT 0,
+    `custom_limit_bytes` INTEGER NOT NULL DEFAULT 0,
+    `updated_at` INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS `index_app_configs_uid` ON `app_configs` (`uid`);</pre>
+
+    <h3>3. Table: <code>data_limits</code></h3>
+    <pre>CREATE TABLE IF NOT EXISTS `data_limits` (
+    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    `limit_type` TEXT NOT NULL, -- 'DAILY', 'WEEKLY', 'MONTHLY'
+    `total_limit_bytes` INTEGER NOT NULL,
+    `warning_threshold_percent` INTEGER NOT NULL DEFAULT 80,
+    `is_enabled` INTEGER NOT NULL DEFAULT 1,
+    `period_start_date` INTEGER NOT NULL,
+    `period_end_date` INTEGER NOT NULL
+);</pre>
+
+    <h3>4. Table: <code>daily_summaries</code></h3>
+    <pre>CREATE TABLE IF NOT EXISTS `daily_summaries` (
+    `date_string` TEXT PRIMARY KEY NOT NULL, -- Format: YYYY-MM-DD
+    `total_mobile_bytes` INTEGER NOT NULL,
+    `total_wifi_bytes` INTEGER NOT NULL,
+    `estimated_saved_bytes` INTEGER NOT NULL DEFAULT 0,
+    `active_profile_name` TEXT NOT NULL
+);</pre>
+
+    <!-- 6. Android Permissions -->
+    <h2>6. Android Permissions & System Privileges</h2>
+
+    <h3>Normal & Manifest Permissions</h3>
+    <ul>
+        <li><code>android.permission.INTERNET</code> — Allows forwarding approved non-blocked socket traffic to the physical interface.</li>
+        <li><code>android.permission.ACCESS_NETWORK_STATE</code> — Detects mobile vs Wi-Fi connectivity and metered state.</li>
+        <li><code>android.permission.READ_PHONE_STATE</code> — Reads subscriber identity for multi-SIM data tracking on specific devices.</li>
+        <li><code>android.permission.FOREGROUND_SERVICE</code> — Permits continuous background execution of monitoring services.</li>
+        <li><code>android.permission.FOREGROUND_SERVICE_SPECIAL_USE</code> / <code>CONNECTED_DEVICE</code> — Fulfills Android 14+ (API 34) Foreground Service type declaration rules.</li>
+        <li><code>android.permission.POST_NOTIFICATIONS</code> — Required on Android 13+ (API 33+) for persistent status & alert notifications.</li>
+        <li><code>android.permission.RECEIVE_BOOT_COMPLETED</code> — Automatically re-establishes VPN rules and monitoring service after reboot.</li>
+    </ul>
+
+    <h3>Special Privileged System Access</h3>
+    <div class="callout callout-warning">
+        <div class="callout-title">Special Authorization Workflows</div>
+        <ol>
+            <li><strong>Usage Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Grants access to <code>NetworkStatsManager</code> telemetry. The app programmatically redirects users to <code>Settings.ACTION_USAGE_ACCESS_SETTINGS</code>.</li>
+            <li><strong>VPN Tunnel Authorization (<code>BIND_VPN_SERVICE</code>):</strong> Required for launching the local TUN interface. Triggered via <code>VpnService.prepare(context)</code> which presents the system-level VPN permission prompt.</li>
+            <li><strong>Battery Optimization Exclusion:</strong> Prompts users via <code>Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code> to prevent OEMs (Samsung, Xiaomi) from killing background monitoring processes.</li>
+        </ol>
+    </div>
+
+    <div class="section-break"></div>
+
+    <!-- 7. Gradle Configuration -->
+    <h2>7. Required Gradle Dependencies (Groovy DSL)</h2>
+
+    <h3><code>libs.versions.toml</code></h3>
+    <pre>[versions]
+agp = "8.4.0"
+appcompat = "1.6.1"
+material = "1.12.0"
+constraintlayout = "2.1.4"
+navigation = "2.7.7"
+lifecycle = "2.8.0"
+room = "2.6.1"
+work = "2.9.0"
+mpandroidchart = "v3.1.0"
+junit = "4.13.2"
+extJunit = "1.1.5"
+espresso = "3.5.1"
+
+[libraries]
+appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+navigation-fragment = { group = "androidx.navigation", name = "navigation-fragment", version.ref = "navigation" }
+navigation-ui = { group = "androidx.navigation", name = "navigation-ui", version.ref = "navigation" }
+lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "lifecycle" }
+lifecycle-livedata = { group = "androidx.lifecycle", name = "lifecycle-livedata", version.ref = "lifecycle" }
+room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+work-runtime = { group = "androidx.work", name = "work-runtime", version.ref = "work" }
+mpandroidchart = { group = "com.github.PhilJay", name = "MPAndroidChart", version.ref = "mpandroidchart" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "extJunit" }
+espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }</pre>
+
+    <h3><code>app/build.gradle</code></h3>
+    <pre>plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.nestor.datasaverpro'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.nestor.datasaverpro"
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.constraintlayout
+
+    // Navigation Component
+    implementation libs.navigation.fragment
+    implementation libs.navigation.ui
+
+    // Lifecycle & MVVM
+    implementation libs.lifecycle.viewmodel
+    implementation libs.lifecycle.livedata
+
+    // Room Database (Java - Annotation Processor)
+    implementation libs.room.runtime
+    annotationProcessor libs.room.compiler
+
+    // WorkManager
+    implementation libs.work.runtime
+
+    // MPAndroidChart
+    implementation libs.mpandroidchart
+
+    // Testing
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}</pre>
+
+    <!-- 8. Navigation Architecture -->
+    <h2>8. Navigation Architecture</h2>
+    <p>
+        DataSaverPro follows the modern Single-Activity Architecture pattern. <code>MainActivity</code> hosts a <code>NavHostFragment</code> with a bottom navigation bar pointing to five key feature destinations:
+    </p>
+
+    <div class="diagram-box">
+        <pre>
+                        ┌──────────────────────────────┐
+                        │         MainActivity         │
+                        │    (BottomNavigationView)    │
+                        └──────────────┬───────────────┘
+                                       │
+     ┌──────────────────┬──────────────┼──────────────┬──────────────────┐
+     ▼                  ▼              ▼              ▼                  ▼
+┌──────────────┐ ┌──────────────┐ ┌───────────┐ ┌──────────────┐ ┌──────────────┐
+│  Dashboard   │ │ Applications │ │ DataSaver │ │  Statistics  │ │   Settings   │
+│   Fragment   │ │   Fragment   │ │ Fragment  │ │   Fragment   │ │   Fragment   │
+└──────────────┘ └──────┬───────┘ └───────────┘ └──────────────┘ └──────────────┘
+                        │ (Click App Item)
+                        ▼
+                 ┌──────────────┐
+                 │  AppDetail   │
+                 │   Fragment   │
+                 └──────────────┘
+        </pre>
+    </div>
+
+    <!-- 9. Service Architecture -->
+    <h2>9. Service Architecture</h2>
+
+    <h3>Local VPN Engine (<code>DataSaverVpnService</code>)</h3>
+    <p>
+        The VPN runs entirely locally on the device without requiring external proxy servers. Outbound IP packets pass through an on-device TUN interface where per-application network rules and DNS domain blocklists are evaluated:
+    </p>
+    <ul>
+        <li><strong>App Traffic Routing:</strong> Uses <code>VpnService.Builder.addDisallowedApplication(packageName)</code> to isolate specific applications or allow only monitored ones.</li>
+        <li><strong>Local DNS Sinkhole:</strong> Intercepts UDP port 53 packets, parses domain strings in <code>LocalDnsResolver</code>, and returns <code>0.0.0.0</code> for known ad/tracker hosts.</li>
+    </ul>
+
+    <h3>Telemetry Monitoring Service (<code>DataMonitoringService</code>)</h3>
+    <p>
+        Executes as a low-overhead <code>Foreground Service</code>. Periodically checks <code>NetworkStatsManager</code> delta metrics and updates persistent system status notifications.
+    </p>
+
+    <h3>WorkManager Background Tasks</h3>
+    <ul>
+        <li><code>DailyUsageWorker</code>: Executes once every 24 hours to aggregate hourly raw records into clean daily summaries and prune legacy records (> 60 days).</li>
+        <li><code>UsageAlertWorker</code>: Periodic fallback worker checking data limit thresholds even if the foreground service is temporarily paused by the OS.</li>
+    </ul>
+
+    <!-- 10. Data Flow -->
+    <h2>10. Data Flow Between Components</h2>
+
+    <h3>1. Real-Time Telemetry Query Sequence</h3>
+    <ol>
+        <li>User opens <code>DashboardFragment</code> -> Triggers <code>DashboardViewModel.loadDashboardData()</code>.</li>
+        <li><code>DashboardViewModel</code> executes <code>GetAppUsageUseCase.execute()</code>.</li>
+        <li>UseCase calls <code>UsageRepositoryImpl.getDeviceUsage(startTime, endTime)</code>.</li>
+        <li>Repository queries OS hardware byte counters via <code>NetworkStatsHelper</code>.</li>
+        <li>Retrieved byte counts are cached into <code>AppDatabase</code> and returned as <code>UsageStatsSummary</code> domain objects.</li>
+        <li><code>DashboardViewModel</code> emits <code>LiveData&lt;UIState&lt;UsageStatsSummary&gt;&gt;</code> observed by <code>DashboardFragment</code> to update UI widgets.</li>
+    </ol>
+
+    <h3>2. Application Blocking Action Sequence</h3>
+    <ol>
+        <li>User toggles firewall switch in <code>AppDetailFragment</code>.</li>
+        <li><code>AppListViewModel.setAppBlocked(packageName, true)</code> calls <code>ToggleAppVpnRuleUseCase</code>.</li>
+        <li>UseCase updates `is_vpn_blocked` flag in <code>AppConfigEntity</code> via <code>AppConfigRepositoryImpl</code>.</li>
+        <li>Repository sends an internal update signal to <code>DataSaverVpnService</code>.</li>
+        <li>VPN engine dynamically updates its allowed/disallowed application rules on the live TUN interface without disconnecting the user.</li>
+    </ol>
+
+    <div class="section-break"></div>
+
+    <!-- 11. Implementation Roadmap -->
+    <h2>11. Implementation Roadmap (Phases)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 15%;">Phase</th>
+                <th style="width: 30%;">Title</th>
+                <th style="width: 55%;">Deliverables & Scope</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Phase 1</strong></td>
+                <td>Setup & Clean Foundation</td>
+                <td>Configure Gradle dependencies, directory layout, base architecture (<code>BaseFragment</code>, <code>UIState</code>), and theme styling.</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 2</strong></td>
+                <td>Database & Hardware Telemetry</td>
+                <td>Implement Room Database schema, DAOs, entities, <code>NetworkStatsHelper</code>, and permission manager for Usage Access.</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 3</strong></td>
+                <td>Dashboard & App Monitor UI</td>
+                <td>Build <code>DashboardFragment</code>, <code>AppListFragment</code>, <code>AppDetailFragment</code>, ViewModels, and search/sorting adapters.</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 4</strong></td>
+                <td>Local VPN & Firewall Engine</td>
+                <td>Develop <code>DataSaverVpnService</code>, local UDP DNS parser, per-app routing rules, and master VPN toggle UI.</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 5</strong></td>
+                <td>Profiles, Limits & Services</td>
+                <td>Implement optimization profiles (Normal, Saver, Extreme, Custom), <code>DataMonitoringService</code>, and WorkManager tasks.</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 6</strong></td>
+                <td>Historical Reports & Charts</td>
+                <td>Integrate MPAndroidChart in <code>StatisticsFragment</code> to render daily, weekly, and monthly trend graphs.</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 7</strong></td>
+                <td>Verification & Polish</td>
+                <td>Perform memory/battery optimization testing, Doze mode verification, edge-case hardening, and final build assembly.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 12. Technical Risks -->
+    <h2>12. Technical Risks & Android API Limitations</h2>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">1. HTTPS Payload Encryption Limitations</div>
+        <p>
+            <strong>Technical Reality:</strong> Video streaming payloads from TikTok, YouTube, Facebook, and Instagram are strictly encrypted via TLS/HTTPS. A third-party Android app <em>cannot</em> intercept, compress, or lower video resolution without performing TLS proxying and Certificate Pinning bypasses (which breaks app security).
+        </p>
+        <p>
+            <strong>DataSaverPro Approach:</strong> We state transparent data limits without fake compression promises. Real savings are achieved by blocking unwanted background network access, sinkholing ad/tracker domains, and capping cellular data usage.
+        </p>
+    </div>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">2. Single Active VPN Service Limit</div>
+        <p>
+            <strong>Technical Reality:</strong> Android permits only one active <code>VpnService</code> instance across the entire system. If a user connects to a third-party corporate VPN (e.g., WireGuard or ExpressVPN), DataSaverPro's VPN service will be disconnected by the OS.
+        </p>
+        <p>
+            <strong>DataSaverPro Approach:</strong> The app detects VPN revocation via system callbacks and seamlessly falls back to passive <code>NetworkStatsManager</code> background telemetry and alert notifications.
+        </p>
+    </div>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">3. Telemetry Latency & System Aggregation</div>
+        <p>
+            <strong>Technical Reality:</strong> <code>NetworkStatsManager</code> kernel statistics update asynchronously and may exhibit slight latency (up to a few minutes).
+        </p>
+        <p>
+            <strong>DataSaverPro Approach:</strong> For live speed indicators in notifications, the service uses short-term <code>TrafficStats</code> deltas, while using <code>NetworkStatsManager</code> for authoritative persistent historical accounting.
+        </p>
+    </div>
+
+</body>
+</html>
