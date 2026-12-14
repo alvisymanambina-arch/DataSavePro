@@ -139,7 +139,6 @@ public class SettingsFragment extends BaseFragment<FragmentSettingsBinding> {
             }
             if (viewModel.getNightMode() != mode) {
                 viewModel.setNightMode(mode);
-                requireActivity().recreate();
             }
         });
     }

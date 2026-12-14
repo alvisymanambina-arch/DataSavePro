@@ -9,6 +9,8 @@
 /.idea/assetWizardSettings.xml
 .DS_Store
 /build
+/backend/target
+/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
 /captures
 .externalNativeBuild
 .cxx

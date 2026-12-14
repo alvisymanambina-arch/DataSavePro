@@ -1,10 +1,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Base.Theme.DataSaverPro" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.DataSaverPro" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/primary_light</item>
         <item name="colorSecondary">@color/accent</item>
+        <item name="android:windowBackground">@color/background_light</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
+
+    <style name="Theme.DataSaverPro" parent="Base.Theme.DataSaverPro" />
 </resources>
